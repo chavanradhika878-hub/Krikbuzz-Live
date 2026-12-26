@@ -1,0 +1,39 @@
+databases:
+  - name: krikbuzz-db
+    plan: free
+
+services:
+  - type: web
+    name: krikbuzz-backend
+    runtime: java
+    rootDir: krikbuzz-backend
+    plan: free
+    buildCommand: ./mvnw -B -DskipTests package
+    startCommand: java -jar target/backend-0.0.1-SNAPSHOT.jar
+    envVars:
+      - key: JAVA_VERSION
+        value: "25"
+      - key: DB_HOST
+        fromDatabase:
+          name: krikbuzz-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: krikbuzz-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: krikbuzz-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: krikbuzz-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: krikbuzz-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_CORS_ALLOWED_ORIGIN_PATTERNS
+        sync: false
